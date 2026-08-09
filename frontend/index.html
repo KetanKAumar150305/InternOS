@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternOS - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================================
+         SIDEBAR
+    ================================= -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">InternOS</h2>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link active">Dashboard</a>
+
+            <a href="#" class="nav-link">Applications</a>
+
+            <a href="#" class="nav-link">OAs</a>
+
+            <a href="#" class="nav-link">DSA</a>
+
+            <a href="#" class="nav-link">Interviews</a>
+
+            <a href="#" class="nav-link">Analytics</a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================================
+         MAIN CONTENT
+    ================================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <h1>Good Evening, Ketan 👋</h1>
+
+            <p>
+                Here's your internship preparation overview.
+            </p>
+
+        </header>
+
+
+        <!-- ================================
+             STATISTICS
+        ================================= -->
+
+        <section class="stats-grid">
+
+
+            <!-- Applications -->
+
+            <div class="stat-card">
+
+                <h3>Applications</h3>
+
+                <p class="stat-number" id="applications-count">0</p>
+
+            </div>
+
+
+            <!-- OAs -->
+
+            <div class="stat-card">
+
+                <h3>OAs</h3>
+
+                <p class="stat-number" id="oas-count">0</p>
+
+            </div>
+
+
+            <!-- Problems -->
+
+            <div class="stat-card">
+
+                <h3>Problems Solved</h3>
+
+                <p class="stat-number" id="problems-count">0</p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================
+             UPCOMING DEADLINES
+        ================================= -->
+
+        <section class="content-card">
+
+            <h2>Upcoming Deadlines</h2>
+
+
+            <div class="deadline-item">
+
+                <h3>Amazon</h3>
+
+                <p>SDE Intern — 12 August</p>
+
+            </div>
+
+
+            <div class="deadline-item">
+
+                <h3>Microsoft</h3>
+
+                <p>SDE Intern — 16 August</p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================
+             OA PERFORMANCE
+        ================================= -->
+
+        <section class="content-card">
+
+            <h2>OA Performance</h2>
+
+            <p class="performance-score">
+                Average Score: <span id="average-score">0</span>%
+            </p>
+
+        </section>
+        <button id="update-data-btn">Update Data</button>
+
+
+    </main>
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
