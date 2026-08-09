@@ -399,3 +399,27 @@ loadApplications();
 console.log('✅ InternOS frontend loaded successfully!');
 console.log(`🔗 API URL: ${API_URL}`);
 console.log(`👤 User logged in: ${localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).name : 'Unknown'}`);
+
+// ========== SIDEBAR NAVIGATION ==========
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page-content');
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Remove active class from all links and pages
+            links.forEach(l => l.classList.remove('active'));
+            pages.forEach(p => p.classList.remove('active'));
+
+            // Activate clicked link
+            this.classList.add('active');
+
+            // Show corresponding page
+            const pageId = this.dataset.page;
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+        });
+    });
+});

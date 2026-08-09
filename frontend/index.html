@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InternOS - Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- ================================
-         SIDEBAR
-    ================================= -->
-
+    <!-- ========== SIDEBAR ========== -->
     <aside class="sidebar">
         <h2 class="logo">InternOS</h2>
         <nav class="navigation">
@@ -26,24 +21,16 @@
         </nav>
     </aside>
 
-    <!-- ================================
-         MAIN CONTENT
-    ================================= -->
-
+    <!-- ========== MAIN CONTENT ========== -->
     <main class="main-content">
 
-        <!-- HEADER -->
         <header class="dashboard-header">
             <h1>Good Evening, Ketan 👋</h1>
             <p>Here's your internship preparation overview.</p>
         </header>
 
-        <!-- ================================
-             PAGE: DASHBOARD (Default visible)
-        ================================= -->
-
+        <!-- ========== PAGE: DASHBOARD ========== -->
         <div id="page-dashboard" class="page-content active">
-
             <section class="stats-grid">
                 <div class="stat-card">
                     <h3>Applications</h3>
@@ -73,78 +60,48 @@
 
             <section class="content-card">
                 <h2>OA Performance</h2>
-                <p class="performance-score">
-                    Average Score: <span id="average-score">0</span>%
-                </p>
+                <p class="performance-score">Average Score: <span id="average-score">0</span>%</p>
             </section>
 
             <button id="update-data-btn" class="btn-primary">Update Data</button>
-
         </div>
 
-        <!-- ================================
-             PAGE: APPLICATIONS
-        ================================= -->
-
+        <!-- ========== PAGE: APPLICATIONS ========== -->
         <div id="page-applications" class="page-content">
             <h2>My Applications</h2>
-            <div id="applications-list">
-                <p>No applications yet. Add your first application!</p>
-            </div>
+            <div id="applications-list"><p>No applications yet.</p></div>
             <button id="add-application-btn" class="btn-primary">+ Add Application</button>
         </div>
 
-        <!-- ================================
-             PAGE: OAs
-        ================================= -->
-
+        <!-- ========== PAGE: OAs ========== -->
         <div id="page-oas" class="page-content">
-            <h2>Online Assessments (OAs)</h2>
-            <div id="oas-list">
-                <p>No OAs scheduled. Start practicing!</p>
-            </div>
+            <h2>Online Assessments</h2>
+            <div id="oas-list"><p>No OAs scheduled.</p></div>
             <button id="add-oa-btn" class="btn-primary">+ Add OA</button>
         </div>
 
-        <!-- ================================
-             PAGE: DSA
-        ================================= -->
-
+        <!-- ========== PAGE: DSA ========== -->
         <div id="page-dsa" class="page-content">
             <h2>DSA Practice</h2>
-            <div id="dsa-list">
-                <p>Start solving DSA problems!</p>
-            </div>
+            <div id="dsa-list"><p>Start solving problems!</p></div>
             <button id="add-dsa-btn" class="btn-primary">+ Add Problem</button>
         </div>
 
-        <!-- ================================
-             PAGE: INTERVIEWS
-        ================================= -->
-
+        <!-- ========== PAGE: INTERVIEWS ========== -->
         <div id="page-interviews" class="page-content">
             <h2>Interviews</h2>
-            <div id="interviews-list">
-                <p>No interviews scheduled. Keep applying!</p>
-            </div>
+            <div id="interviews-list"><p>No interviews scheduled.</p></div>
             <button id="add-interview-btn" class="btn-primary">+ Add Interview</button>
         </div>
 
-        <!-- ================================
-             PAGE: ANALYTICS
-        ================================= -->
-
+        <!-- ========== PAGE: ANALYTICS ========== -->
         <div id="page-analytics" class="page-content">
             <h2>Analytics</h2>
-            <div id="analytics-content">
-                <p>Coming soon!</p>
-            </div>
+            <div id="analytics-content"><p>Coming soon!</p></div>
         </div>
 
     </main>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
