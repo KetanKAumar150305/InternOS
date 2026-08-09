@@ -43,11 +43,10 @@ async function fetchUserData() {
         
         if (data.success) {
             const user = data.user;
-            internOSData = user.dashboardData;
+            internOSData = user.dashboardData || { applications: 0, OAs: 0, problemsSolved: 0, averageScore: 0 };
             updateDashboard();
             console.log('✅ User data loaded:', user);
             
-            // Update welcome message
             const welcomeHeader = document.querySelector('.dashboard-header h1');
             if (welcomeHeader) {
                 welcomeHeader.textContent = `Good Evening, ${user.name} 👋`;
@@ -98,7 +97,7 @@ async function updateDataInDatabase() {
 }
 
 // ============================================
-// UPDATE DASHBOARD (User-specific)
+// UPDATE USER DASHBOARD
 // ============================================
 async function updateUserDashboard() {
     try {
@@ -120,151 +119,63 @@ async function updateUserDashboard() {
 }
 
 // ============================================
-// BUTTON CLICK HANDLER
+// UPDATE DATA BUTTON
 // ============================================
 const updateButton = document.getElementById("update-data-btn");
 
 if (updateButton) {
     updateButton.addEventListener("click", async function() {
-        // Update local data
         internOSData.applications = 150;
         internOSData.OAs = 35;
         internOSData.problemsSolved = 300;
         internOSData.averageScore = 78;
         
-        // Update UI
         updateDashboard();
         console.log("📊 Data updated locally:", internOSData);
         
-        // Save to database
         await updateDataInDatabase();
         await updateUserDashboard();
     });
 }
 
 // ============================================
-// LOGOUT FUNCTION
-// ============================================
-function logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = 'login.html';
-}
-
-// ============================================
-// ADD LOGOUT BUTTON (if not already present)
-// ============================================
-function addLogoutButton() {
-    // Check if logout button already exists
-    if (document.getElementById('logout-btn')) {
-        return;
-    }
-    
-    const logoutBtn = document.createElement('button');
-    logoutBtn.id = 'logout-btn';
-    logoutBtn.textContent = 'Logout';
-    logoutBtn.style.cssText = `
-        position: fixed;
-        top: 10px;
-        right: 10px;
-        padding: 10px 20px;
-        background: #ff4444;
-        color: white;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        z-index: 999;
-        font-size: 14px;
-    `;
-    logoutBtn.addEventListener('click', logout);
-    document.body.appendChild(logoutBtn);
-}
-
-// ============================================
-// LOAD DATA
-// ============================================
-fetchUserData();
-addLogoutButton();
-
-console.log('✅ InternOS frontend loaded successfully!');
-console.log(`🔗 API URL: ${API_URL}`);
-
-// ============================================
-// SIDEBAR NAVIGATION
+// SIDEBAR NAVIGATION - FIXED
 // ============================================
 
-// Get all nav links
+// Get all nav links and pages
 const navLinks = document.querySelectorAll('.nav-link');
 const pageContents = document.querySelectorAll('.page-content');
+
+// Function to switch pages
+function switchPage(pageId) {
+    // Remove active class from all links
+    navLinks.forEach(link => link.classList.remove('active'));
+    
+    // Add active class to the clicked link
+    const activeLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+    if (activeLink) activeLink.classList.add('active');
+    
+    // Hide all pages
+    pageContents.forEach(page => page.classList.remove('active'));
+    
+    // Show the selected page
+    const targetPage = document.getElementById(`page-${pageId}`);
+    if (targetPage) {
+        targetPage.classList.add('active');
+        console.log(`📄 Navigated to: ${pageId}`);
+    }
+}
 
 // Add click event to each nav link
 navLinks.forEach(link => {
     link.addEventListener('click', function(e) {
         e.preventDefault();
-        
-        // Remove active class from all links
-        navLinks.forEach(l => l.classList.remove('active'));
-        
-        // Add active class to clicked link
-        this.classList.add('active');
-        
-        // Get the page to show
         const pageId = this.dataset.page;
-        
-        // Hide all pages
-        pageContents.forEach(p => p.classList.remove('active'));
-        
-        // Show the selected page
-        const targetPage = document.getElementById(`page-${pageId}`);
-        if (targetPage) {
-            targetPage.classList.add('active');
+        if (pageId) {
+            switchPage(pageId);
         }
-        
-        console.log(`📄 Navigated to: ${pageId}`);
     });
 });
-
-// ============================================
-// ADD APPLICATION FUNCTIONALITY
-// ============================================
-
-// Add application button
-const addAppBtn = document.getElementById('add-application-btn');
-
-if (addAppBtn) {
-    addAppBtn.addEventListener('click', async function() {
-        const company = prompt('Enter company name:');
-        if (!company) return;
-        
-        const position = prompt('Enter position:');
-        if (!position) return;
-        
-        const status = prompt('Enter status (Applied/OA/Interview/Offer/Rejected):') || 'Applied';
-        
-        try {
-            const response = await fetch(`${API_URL}/api/applications`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({ company, position, status })
-            });
-            
-            const data = await response.json();
-            
-            if (data.success) {
-                alert('✅ Application added successfully!');
-                loadApplications(); // Refresh the list
-            } else {
-                alert('❌ Failed to add application: ' + data.message);
-            }
-        } catch (error) {
-            console.error('Error adding application:', error);
-            alert('❌ Error adding application');
-        }
-    });
-}
 
 // ============================================
 // LOAD APPLICATIONS
@@ -300,9 +211,191 @@ async function loadApplications() {
     }
 }
 
-// Load applications when the page loads
-if (document.getElementById('applications-list')) {
-    loadApplications();
+// ============================================
+// ADD APPLICATION
+// ============================================
+
+const addAppBtn = document.getElementById('add-application-btn');
+
+if (addAppBtn) {
+    addAppBtn.addEventListener('click', async function() {
+        const company = prompt('Enter company name:');
+        if (!company) return;
+        
+        const position = prompt('Enter position:');
+        if (!position) return;
+        
+        const status = prompt('Enter status (Applied/OA/Interview/Offer/Rejected):') || 'Applied';
+        
+        try {
+            const response = await fetch(`${API_URL}/api/applications`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ company, position, status })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                alert('✅ Application added successfully!');
+                loadApplications();
+            } else {
+                alert('❌ Failed to add application: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Error adding application:', error);
+            alert('❌ Error adding application');
+        }
+    });
 }
 
-console.log('✅ Sidebar navigation loaded!');
+// ============================================
+// ADD OA
+// ============================================
+
+const addOaBtn = document.getElementById('add-oa-btn');
+
+if (addOaBtn) {
+    addOaBtn.addEventListener('click', function() {
+        const oaName = prompt('Enter OA name:');
+        if (!oaName) return;
+        
+        const date = prompt('Enter date (YYYY-MM-DD):');
+        if (!date) return;
+        
+        const list = document.getElementById('oas-list');
+        if (list) {
+            const item = document.createElement('div');
+            item.className = 'application-item';
+            item.innerHTML = `
+                <h4>${oaName}</h4>
+                <p>Date: ${date}</p>
+                <p>Status: <span class="status applied">Scheduled</span></p>
+            `;
+            list.appendChild(item);
+            // Remove the "No OAs" message if it exists
+            const noOaMsg = list.querySelector('p');
+            if (noOaMsg && !noOaMsg.querySelector('h4')) {
+                noOaMsg.remove();
+            }
+        }
+        alert('✅ OA added successfully!');
+    });
+}
+
+// ============================================
+// ADD DSA PROBLEM
+// ============================================
+
+const addDsaBtn = document.getElementById('add-dsa-btn');
+
+if (addDsaBtn) {
+    addDsaBtn.addEventListener('click', function() {
+        const problemName = prompt('Enter problem name:');
+        if (!problemName) return;
+        
+        const platform = prompt('Enter platform (LeetCode/HackerRank/CodeChef):') || 'LeetCode';
+        
+        const list = document.getElementById('dsa-list');
+        if (list) {
+            const item = document.createElement('div');
+            item.className = 'application-item';
+            item.innerHTML = `
+                <h4>${problemName}</h4>
+                <p>Platform: ${platform}</p>
+                <p>Status: <span class="status applied">Not Started</span></p>
+            `;
+            list.appendChild(item);
+            const noDsaMsg = list.querySelector('p');
+            if (noDsaMsg && !noDsaMsg.querySelector('h4')) {
+                noDsaMsg.remove();
+            }
+        }
+        alert('✅ DSA problem added successfully!');
+    });
+}
+
+// ============================================
+// ADD INTERVIEW
+// ============================================
+
+const addInterviewBtn = document.getElementById('add-interview-btn');
+
+if (addInterviewBtn) {
+    addInterviewBtn.addEventListener('click', function() {
+        const company = prompt('Enter company name:');
+        if (!company) return;
+        
+        const date = prompt('Enter interview date (YYYY-MM-DD):');
+        if (!date) return;
+        
+        const type = prompt('Enter interview type (Phone/Screen/Technical/Onsite):') || 'Technical';
+        
+        const list = document.getElementById('interviews-list');
+        if (list) {
+            const item = document.createElement('div');
+            item.className = 'application-item';
+            item.innerHTML = `
+                <h4>${company}</h4>
+                <p>Date: ${date}</p>
+                <p>Type: ${type}</p>
+                <p>Status: <span class="status interview">Scheduled</span></p>
+            `;
+            list.appendChild(item);
+            const noInterviewMsg = list.querySelector('p');
+            if (noInterviewMsg && !noInterviewMsg.querySelector('h4')) {
+                noInterviewMsg.remove();
+            }
+        }
+        alert('✅ Interview added successfully!');
+    });
+}
+
+// ============================================
+// LOGOUT FUNCTION
+// ============================================
+function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = 'login.html';
+}
+
+// ============================================
+// ADD LOGOUT BUTTON
+// ============================================
+function addLogoutButton() {
+    if (document.getElementById('logout-btn')) return;
+    
+    const logoutBtn = document.createElement('button');
+    logoutBtn.id = 'logout-btn';
+    logoutBtn.textContent = 'Logout';
+    logoutBtn.style.cssText = `
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        padding: 10px 20px;
+        background: #ff4444;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        z-index: 999;
+        font-size: 14px;
+    `;
+    logoutBtn.addEventListener('click', logout);
+    document.body.appendChild(logoutBtn);
+}
+
+// ============================================
+// LOAD DATA ON START
+// ============================================
+fetchUserData();
+addLogoutButton();
+loadApplications();
+
+console.log('✅ InternOS frontend loaded successfully!');
+console.log(`🔗 API URL: ${API_URL}`);
+console.log(`👤 User logged in: ${localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).name : 'Unknown'}`);
