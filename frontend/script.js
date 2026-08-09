@@ -188,3 +188,121 @@ addLogoutButton();
 
 console.log('✅ InternOS frontend loaded successfully!');
 console.log(`🔗 API URL: ${API_URL}`);
+
+// ============================================
+// SIDEBAR NAVIGATION
+// ============================================
+
+// Get all nav links
+const navLinks = document.querySelectorAll('.nav-link');
+const pageContents = document.querySelectorAll('.page-content');
+
+// Add click event to each nav link
+navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Remove active class from all links
+        navLinks.forEach(l => l.classList.remove('active'));
+        
+        // Add active class to clicked link
+        this.classList.add('active');
+        
+        // Get the page to show
+        const pageId = this.dataset.page;
+        
+        // Hide all pages
+        pageContents.forEach(p => p.classList.remove('active'));
+        
+        // Show the selected page
+        const targetPage = document.getElementById(`page-${pageId}`);
+        if (targetPage) {
+            targetPage.classList.add('active');
+        }
+        
+        console.log(`📄 Navigated to: ${pageId}`);
+    });
+});
+
+// ============================================
+// ADD APPLICATION FUNCTIONALITY
+// ============================================
+
+// Add application button
+const addAppBtn = document.getElementById('add-application-btn');
+
+if (addAppBtn) {
+    addAppBtn.addEventListener('click', async function() {
+        const company = prompt('Enter company name:');
+        if (!company) return;
+        
+        const position = prompt('Enter position:');
+        if (!position) return;
+        
+        const status = prompt('Enter status (Applied/OA/Interview/Offer/Rejected):') || 'Applied';
+        
+        try {
+            const response = await fetch(`${API_URL}/api/applications`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ company, position, status })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                alert('✅ Application added successfully!');
+                loadApplications(); // Refresh the list
+            } else {
+                alert('❌ Failed to add application: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Error adding application:', error);
+            alert('❌ Error adding application');
+        }
+    });
+}
+
+// ============================================
+// LOAD APPLICATIONS
+// ============================================
+
+async function loadApplications() {
+    try {
+        const response = await fetch(`${API_URL}/api/applications`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        
+        const data = await response.json();
+        const list = document.getElementById('applications-list');
+        
+        if (!list) return;
+        
+        if (data.success && data.applications && data.applications.length > 0) {
+            list.innerHTML = data.applications.map(app => `
+                <div class="application-item">
+                    <h4>${app.company} - ${app.position}</h4>
+                    <p>Status: <span class="status ${app.status.toLowerCase()}">${app.status}</span></p>
+                    <p>Applied: ${new Date(app.appliedDate).toLocaleDateString()}</p>
+                    ${app.notes ? `<p>Notes: ${app.notes}</p>` : ''}
+                </div>
+            `).join('');
+        } else {
+            list.innerHTML = '<p>No applications yet. Add your first application!</p>';
+        }
+    } catch (error) {
+        console.error('Error loading applications:', error);
+    }
+}
+
+// Load applications when the page loads
+if (document.getElementById('applications-list')) {
+    loadApplications();
+}
+
+console.log('✅ Sidebar navigation loaded!');

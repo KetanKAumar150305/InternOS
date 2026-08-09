@@ -23,17 +23,14 @@
 
         <nav class="navigation">
 
-            <a href="#" class="nav-link active">Dashboard</a>
-
-            <a href="#" class="nav-link">Applications</a>
-
-            <a href="#" class="nav-link">OAs</a>
-
-            <a href="#" class="nav-link">DSA</a>
-
-            <a href="#" class="nav-link">Interviews</a>
-
-            <a href="#" class="nav-link">Analytics</a>
+           <nav class="navigation">
+    <a href="#" class="nav-link active" data-page="dashboard" id="nav-dashboard">Dashboard</a>
+    <a href="#" class="nav-link" data-page="applications" id="nav-applications">Applications</a>
+    <a href="#" class="nav-link" data-page="oas" id="nav-oas">OAs</a>
+    <a href="#" class="nav-link" data-page="dsa" id="nav-dsa">DSA</a>
+    <a href="#" class="nav-link" data-page="interviews" id="nav-interviews">Interviews</a>
+    <a href="#" class="nav-link" data-page="analytics" id="nav-analytics">Analytics</a>
+</nav>
 
         </nav>
 
@@ -65,6 +62,102 @@
         ================================= -->
 
         <section class="stats-grid">
+
+            <!-- ================================
+     DASHBOARD CONTENT (Default visible)
+================================ -->
+<div id="page-dashboard" class="page-content active">
+    <section class="stats-grid">
+        <!-- Applications -->
+        <div class="stat-card">
+            <h3>Applications</h3>
+            <p class="stat-number" id="applications-count">0</p>
+        </div>
+        <!-- OAs -->
+        <div class="stat-card">
+            <h3>OAs</h3>
+            <p class="stat-number" id="oas-count">0</p>
+        </div>
+        <!-- Problems -->
+        <div class="stat-card">
+            <h3>Problems Solved</h3>
+            <p class="stat-number" id="problems-count">0</p>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>Upcoming Deadlines</h2>
+        <div class="deadline-item">
+            <h3>Amazon</h3>
+            <p>SDE Intern — 12 August</p>
+        </div>
+        <div class="deadline-item">
+            <h3>Microsoft</h3>
+            <p>SDE Intern — 16 August</p>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>OA Performance</h2>
+        <p class="performance-score">
+            Average Score: <span id="average-score">0</span>%
+        </p>
+    </section>
+</div>
+
+<!-- ================================
+     APPLICATIONS PAGE
+================================ -->
+<div id="page-applications" class="page-content">
+    <h2>My Applications</h2>
+    <div id="applications-list">
+        <p>No applications yet. Add your first application!</p>
+    </div>
+    <button id="add-application-btn" class="btn-primary">+ Add Application</button>
+</div>
+
+<!-- ================================
+     OAs PAGE
+================================ -->
+<div id="page-oas" class="page-content">
+    <h2>Online Assessments (OAs)</h2>
+    <div id="oas-list">
+        <p>No OAs scheduled. Start practicing!</p>
+    </div>
+    <button id="add-oa-btn" class="btn-primary">+ Add OA</button>
+</div>
+
+<!-- ================================
+     DSA PAGE
+================================ -->
+<div id="page-dsa" class="page-content">
+    <h2>DSA Practice</h2>
+    <div id="dsa-list">
+        <p>Start solving DSA problems!</p>
+    </div>
+    <button id="add-dsa-btn" class="btn-primary">+ Add Problem</button>
+</div>
+
+<!-- ================================
+     INTERVIEWS PAGE
+================================ -->
+<div id="page-interviews" class="page-content">
+    <h2>Interviews</h2>
+    <div id="interviews-list">
+        <p>No interviews scheduled. Keep applying!</p>
+    </div>
+    <button id="add-interview-btn" class="btn-primary">+ Add Interview</button>
+</div>
+
+<!-- ================================
+     ANALYTICS PAGE
+================================ -->
+<div id="page-analytics" class="page-content">
+    <h2>Analytics</h2>
+    <div id="analytics-content">
+        <p>Coming soon!</p>
+    </div>
+</div>
 
 
             <!-- Applications -->
