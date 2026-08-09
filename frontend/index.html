@@ -5,32 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InternOS - Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== PAGE SWITCHING STYLES ===== */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .btn-primary:hover {
+            background: #45a049;
+        }
+        .application-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        .application-item h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .application-item p {
+            margin: 0;
+            color: #666;
+        }
+        .status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            background: #e0e0e0;
+        }
+        .status.applied { background: #2196F3; color: white; }
+        .status.interview { background: #FF9800; color: white; }
+        .status.offer { background: #4CAF50; color: white; }
+        .status.rejected { background: #f44336; color: white; }
+    </style>
 </head>
 <body>
 
-    <!-- ========== SIDEBAR ========== -->
+    <!-- ================================
+         SIDEBAR
+    ================================= -->
     <aside class="sidebar">
         <h2 class="logo">InternOS</h2>
         <nav class="navigation">
-            <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
-            <a href="#" class="nav-link" data-page="applications">Applications</a>
-            <a href="#" class="nav-link" data-page="oas">OAs</a>
-            <a href="#" class="nav-link" data-page="dsa">DSA</a>
-            <a href="#" class="nav-link" data-page="interviews">Interviews</a>
-            <a href="#" class="nav-link" data-page="analytics">Analytics</a>
+            <a href="#" class="nav-link active" onclick="showPage('dashboard')">Dashboard</a>
+            <a href="#" class="nav-link" onclick="showPage('applications')">Applications</a>
+            <a href="#" class="nav-link" onclick="showPage('oas')">OAs</a>
+            <a href="#" class="nav-link" onclick="showPage('dsa')">DSA</a>
+            <a href="#" class="nav-link" onclick="showPage('interviews')">Interviews</a>
+            <a href="#" class="nav-link" onclick="showPage('analytics')">Analytics</a>
         </nav>
     </aside>
 
-    <!-- ========== MAIN CONTENT ========== -->
+    <!-- ================================
+         MAIN CONTENT
+    ================================= -->
     <main class="main-content">
 
+        <!-- HEADER -->
         <header class="dashboard-header">
-            <h1>Good Evening, Ketan 👋</h1>
+            <h1 id="welcome-message">Good Evening, Ketan 👋</h1>
             <p>Here's your internship preparation overview.</p>
         </header>
 
-        <!-- ========== PAGE: DASHBOARD ========== -->
-        <div id="page-dashboard" class="page-content active">
+        <!-- ==========================================
+             PAGE: DASHBOARD
+        ========================================== -->
+        <div id="page-dashboard" class="page-section active">
             <section class="stats-grid">
                 <div class="stat-card">
                     <h3>Applications</h3>
@@ -60,48 +115,108 @@
 
             <section class="content-card">
                 <h2>OA Performance</h2>
-                <p class="performance-score">Average Score: <span id="average-score">0</span>%</p>
+                <p class="performance-score">
+                    Average Score: <span id="average-score">0</span>%
+                </p>
             </section>
 
             <button id="update-data-btn" class="btn-primary">Update Data</button>
         </div>
 
-        <!-- ========== PAGE: APPLICATIONS ========== -->
-        <div id="page-applications" class="page-content">
+        <!-- ==========================================
+             PAGE: APPLICATIONS
+        ========================================== -->
+        <div id="page-applications" class="page-section">
             <h2>My Applications</h2>
-            <div id="applications-list"><p>No applications yet.</p></div>
+            <div id="applications-list">
+                <p>No applications yet. Add your first application!</p>
+            </div>
             <button id="add-application-btn" class="btn-primary">+ Add Application</button>
         </div>
 
-        <!-- ========== PAGE: OAs ========== -->
-        <div id="page-oas" class="page-content">
-            <h2>Online Assessments</h2>
-            <div id="oas-list"><p>No OAs scheduled.</p></div>
+        <!-- ==========================================
+             PAGE: OAs
+        ========================================== -->
+        <div id="page-oas" class="page-section">
+            <h2>Online Assessments (OAs)</h2>
+            <div id="oas-list">
+                <p>No OAs scheduled. Start practicing!</p>
+            </div>
             <button id="add-oa-btn" class="btn-primary">+ Add OA</button>
         </div>
 
-        <!-- ========== PAGE: DSA ========== -->
-        <div id="page-dsa" class="page-content">
+        <!-- ==========================================
+             PAGE: DSA
+        ========================================== -->
+        <div id="page-dsa" class="page-section">
             <h2>DSA Practice</h2>
-            <div id="dsa-list"><p>Start solving problems!</p></div>
+            <div id="dsa-list">
+                <p>Start solving DSA problems!</p>
+            </div>
             <button id="add-dsa-btn" class="btn-primary">+ Add Problem</button>
         </div>
 
-        <!-- ========== PAGE: INTERVIEWS ========== -->
-        <div id="page-interviews" class="page-content">
+        <!-- ==========================================
+             PAGE: INTERVIEWS
+        ========================================== -->
+        <div id="page-interviews" class="page-section">
             <h2>Interviews</h2>
-            <div id="interviews-list"><p>No interviews scheduled.</p></div>
+            <div id="interviews-list">
+                <p>No interviews scheduled. Keep applying!</p>
+            </div>
             <button id="add-interview-btn" class="btn-primary">+ Add Interview</button>
         </div>
 
-        <!-- ========== PAGE: ANALYTICS ========== -->
-        <div id="page-analytics" class="page-content">
+        <!-- ==========================================
+             PAGE: ANALYTICS
+        ========================================== -->
+        <div id="page-analytics" class="page-section">
             <h2>Analytics</h2>
-            <div id="analytics-content"><p>Coming soon!</p></div>
+            <div id="analytics-content">
+                <p>Coming soon!</p>
+            </div>
         </div>
 
     </main>
 
     <script src="script.js"></script>
+
+    <!-- ==========================================
+         PAGE SWITCHING JAVASCRIPT (Built-in)
+    ========================================== -->
+    <script>
+        // ============================================
+        // PAGE SWITCHING FUNCTION - WORKS 100%
+        // ============================================
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(function(page) {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            var targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Update active class on sidebar links
+            document.querySelectorAll('.nav-link').forEach(function(link) {
+                link.classList.remove('active');
+            });
+            
+            // Find the clicked link and make it active
+            var activeLink = document.querySelector('.nav-link[onclick="showPage(\'' + pageName + '\')"]');
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            console.log('📄 Switched to: ' + pageName);
+        }
+        
+        console.log('✅ Page switching is ready!');
+        console.log('📄 Current page: Dashboard');
+    </script>
+
 </body>
 </html>
