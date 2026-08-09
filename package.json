@@ -1,7 +1,7 @@
 {
   "name": "internos",
   "version": "1.0.0",
-  "description": "InternOS - Full Stack Application",
+  "description": "InternOS - Full Stack Application for Internship Preparation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -12,7 +12,10 @@
     "internos",
     "internship",
     "dashboard",
-    "fullstack"
+    "fullstack",
+    "nodejs",
+    "express",
+    "postgresql"
   ],
   "author": "Ketan Patel",
   "license": "ISC",
@@ -22,8 +25,8 @@
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^7.4.0",
-    "pg": "^8.11.3"
+    "mongoose": "^9.9.1",
+    "pg": "^8.23.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

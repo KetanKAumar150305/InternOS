@@ -5,7 +5,7 @@ const DashboardData = require('./models/DashboardData');
 
 // Import routes
 const authRoutes = require('./routes/auth');
-const applicationRoutes = require('./routes/applications');  // ← NEW
+const applicationRoutes = require('./routes/applications');
 
 const app = express();
 const port = 3000;
@@ -29,7 +29,7 @@ connectDB();
 // Auth routes
 app.use('/api/auth', authRoutes);
 
-// Application routes - NEW
+// Application routes
 app.use('/api/applications', applicationRoutes);
 
 // Dashboard routes (public)
@@ -80,6 +80,15 @@ app.get('/api/test', (req, res) => {
     res.json({ message: 'Server is working!' });
 });
 
+// Health check
+app.get('/api/health', (req, res) => {
+    res.json({
+        status: 'OK',
+        message: 'Server is running!',
+        timestamp: new Date().toISOString()
+    });
+});
+
 // ============================================
 // START SERVER
 // ============================================
@@ -89,4 +98,5 @@ app.listen(port, () => {
     console.log(`📡 Applications: http://localhost:${port}/api/applications`);
     console.log(`📡 Dashboard: http://localhost:${port}/api/dashboard`);
     console.log(`📡 Test: http://localhost:${port}/api/test`);
+    console.log(`📡 Health: http://localhost:${port}/api/health`);
 });
